@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Teacher Attendance Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Teacher Attendance System</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <span id="userDisplay" class="user-display"></span>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, <span id="username"></span>!</h1>
+            <p>Your role: <span id="userRole" class="role-badge"></span></p>
+        </div>
+
+        <!-- ADMIN Dashboard -->
+        <div id="adminDashboard" class="dashboard-section" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Teachers</h3>
+                    <p id="totalTeachers" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Today's Attendance</h3>
+                    <p id="todayAttendance" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Present Today</h3>
+                    <p id="presentCount" class="stat-number">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Absent Today</h3>
+                    <p id="absentCount" class="stat-number">0</p>
+                </div>
+
+            <div class="dashboard-card">
+                <h2>All Users</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>All Attendance Records</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Teacher</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allAttendanceBody"></tbody>
+                </table>
+            </div>
+
+        <!-- TEACHER Dashboard -->
+        <div id="teacherDashboard" class="dashboard-section" style="display: none;">
+            <div class="dashboard-card">
+                <h2>Mark Today's Attendance</h2>
+                <form id="attendanceForm">
+                    <div class="form-group">
+                        <label for="attendanceDate">Date</label>
+                        <input type="date" id="attendanceDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceStatus">Status</label>
+                        <select id="attendanceStatus" required>
+                            <option value="PRESENT">Present</option>
+                            <option value="ABSENT">Absent</option>
+                            <option value="LEAVE">Leave</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendanceNotes">Notes (Optional)</label>
+                        <textarea id="attendanceNotes" placeholder="Any additional notes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Mark Attendance</button>
+                </form>
+                <div id="attendanceMessage"></div>
+
+            <div class="dashboard-card">
+                <h2>My Attendance History</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myAttendanceBody"></tbody>
+                </table>
+            </div>
+
+        <!-- STUDENT Dashboard -->
+        <div id="studentDashboard" class="dashboard-section" style="display: none;">
+            <div class="dashboard-card">
+                <h2>Teacher Attendance Records</h2>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Teacher</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentAttendanceBody"></tbody>
+                </table>
+            </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Teacher Attendance Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
